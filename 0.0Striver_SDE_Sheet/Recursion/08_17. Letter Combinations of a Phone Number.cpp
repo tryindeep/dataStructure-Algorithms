@@ -27,3 +27,9 @@ public:
         return ans;
     }
 };
+
+// Time complexity: O(4ⁿ · n)
+
+// Space complexity
+// Output: O(4ⁿ · n), because ans stores 4ⁿ strings of length n. This is unavoidable.
+// Auxiliary (recursion): the stack is n + 1 frames deep. In the idealized version where digits is passed by const& and output by &, each frame is O(1), so the total is O(n).

@@ -94,7 +94,7 @@ void solve() {
         l--;
         r--;
 
-        int ans;
+        long long  ans;
         if(l == 0){
             ans = p[r];
         }else{
@@ -103,7 +103,7 @@ void solve() {
         if(l % 2 == 1){
             ans *= -1;
         }
-        cout << ans << endl;
+        cout << ans << '\n';
     }
 }
  

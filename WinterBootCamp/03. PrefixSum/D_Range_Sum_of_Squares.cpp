@@ -60,7 +60,7 @@ void solve() {
 
     long long sum = 0;
     for(int i =0; i<n; i++){
-        sum += A[i]*A[i];
+        sum +=1LL *  A[i]*A[i];
         p[i]=sum;
     }
 

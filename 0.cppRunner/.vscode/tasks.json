@@ -1,0 +1,35 @@
+{
+    "tasks": [
+        {
+            "type": "process",
+            "label": "C++: Run with input.txt",
+            "command": "python3",
+            "args": [
+                "${fileDirname}/run.py",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3",
+                    "${fileDirname}/run.py",
+                    "${file}"
+                ]
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "silent",
+                "revealProblems": "onProblem",
+                "focus": false
+            }
+        }
+    ],
+    "version": "2.0.0"
+}
