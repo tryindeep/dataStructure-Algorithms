@@ -13,7 +13,7 @@ class Solution {
         for(int i = 0 ; i < value.size(); i++){
             output.push_back(value[i]);
             solve(index+1,digits,output,mapping,ans);
-            output.pop_back(); // backktrack
+            output.pop_back(); // backtrack
 
         }
     }

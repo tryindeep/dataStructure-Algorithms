@@ -1,1 +1,6 @@
-Hi Cpp runner is working Properly
+5
+aabc
+aaw
+alc
+kbc
+kw

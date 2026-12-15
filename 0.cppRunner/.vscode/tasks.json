@@ -1,23 +1,18 @@
 {
     "tasks": [
         {
-            "type": "process",
+            "type": "shell",
             "label": "C++: Run with input.txt",
-            "command": "python3",
+            "command": "\"${workspaceFolder}/run.sh\"",
             "args": [
-                "${fileDirname}/run.py",
-                "${file}"
+                "${workspaceFolder}/main.cpp"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "windows": {
-                "command": "py",
-                "args": [
-                    "-3",
-                    "${fileDirname}/run.py",
-                    "${file}"
-                ]
+                "command": "\"${workspaceFolder}\\run.bat\"",
+                "args": ["${workspaceFolder}\\main.cpp"]
             },
             "problemMatcher": "$gcc",
             "group": {
