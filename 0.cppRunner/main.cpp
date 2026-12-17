@@ -1,9 +1,7 @@
-
 #include <algorithm>
 #include <iostream>
 #include <utility>
 #include <vector>
-#include <string>
 
 #ifndef ONLINE_JUDGE
 #include <sys/resource.h>
@@ -27,57 +25,44 @@ const ll MOD = 1e9 + 7;
 const ll INF = 1e18;
 const int N = 2e5 + 5;
 
+// ---------- Macros ----------
+#define all(x) (x).begin(), (x).end()
+#define sz(x) (int)(x).size()
+#define pb push_back
+#define ff first
+#define ss second
 
-// ---------- Recursion ----------
-void generate(int idx, string &s, string &cur, vector<string> &ans) {
+// ---------- Local Safety Limits ----------
+#ifndef ONLINE_JUDGE
+void setLimits() {
+    rlimit fileLimit = {1048576, 1048576};
+    setrlimit(RLIMIT_FSIZE, &fileLimit);
 
-    // Base case
-    if (idx == sz(s)) {
-        ans.push_back(cur);
-        return;
-    }
-
-    // Choice 1: Take one digit
-    int num = s[idx] - '0';
-
-    cur.push_back(char('a' + num - 1));
-
-    generate(idx + 1, s, cur, ans);
-
-    cur.pop_back();
-
-    // Choice 2: Take two digits
-    if (idx + 1 < sz(s)) {
-
-        int num = (s[idx] - '0') * 10 + (s[idx + 1] - '0');
-
-        if (num >= 10 && num <= 26) {
-
-            cur.push_back(char('a' + num - 1));
-
-            generate(idx + 2, s, cur, ans);
-
-            cur.pop_back();
-        }
-    }
+    rlimit cpuLimit = {2, 2};
+    setrlimit(RLIMIT_CPU, &cpuLimit);
 }
+#endif
 
 // ---------- Solve Function ----------
-void solve() {
 
-    string s;
-    cin >> s;
-
-    string cur;
-    vector<string> ans;
-
-    generate(0, s, cur, ans);
-
-    cout << sz(ans) << endl;
-
-    for (auto &x : ans) {
-        cout << x << endl;
+int fibonacciMemo(int n , vector<int>&dp){
+    
+    dp[0] = 0;
+    dp[1] = 1;
+    for(int i =2; i <= n ; i++){
+        dp[i] = dp[i-1] + dp[i-2];
     }
+    return dp[n];
+}
+
+void solve() {
+    int n;
+    cin >> n;
+
+    // declare
+    vector<int> dp(n + 1, -1);
+    cout << fibonacciMemo(n, dp); 
+
 }
 
 // ---------- Main Function ----------

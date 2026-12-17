@@ -160,7 +160,7 @@ void allEncodings(int idx, string &s, vector<string> &ans, string &cur) {
 
     int two = (s[idx] - '0') * 10 + (s[idx + 1] - '0');
 
-    if (two <= 26) {
+    if ( two >= 10 && two <= 26) {
       cur.push_back('a' + two - 1);
       allEncodings(idx + 2, s, ans, cur);
       cur.pop_back();
